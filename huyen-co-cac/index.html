@@ -4,10 +4,10 @@
 <title>Huyền Cơ Các · Đặt tên, số mệnh, ghép đôi, bói bài</title>
 <meta name="description" content="Đặt tên con hợp mệnh, xem số mệnh theo ngày sinh, ghép đôi, bói bài tây. Kết hợp thần số học, ngũ hành, can chi, cung hoàng đạo. Nội dung mang tính giải trí.">
 <meta name="web-ver" content="20261231a">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet"><style>
 :root{--bg:#10121b;--bg2:#171a27;--ink:#ece6d8;--mute:#9a97a3;--gold:#c9a45c;--gold2:#e4c98a;--red:#a8323e;--jade:#4f8f86;--line:#2c3045}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#232842 0,var(--bg) 60%);color:var(--ink);font-family:Georgia,'Times New Roman','Noto Serif',serif;min-height:100vh}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#232842 0,var(--bg) 60%);color:var(--ink);font-family:'Noto Serif','Cambria','Times New Roman',serif;min-height:100vh}
 .wrap{max-width:980px;margin:auto;padding:20px 16px 50px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:22px;letter-spacing:2px;color:var(--gold2)}
@@ -26,7 +26,7 @@ h1{font-weight:400;font-size:27px;margin:22px 0 4px;line-height:1.3}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media(max-width:560px){.fg{grid-template-columns:1fr}}
 label{display:block;font:13px system-ui;color:var(--mute);margin:12px 0 5px}
-input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#0e1019;color:var(--ink);font:16px Georgia,serif;color-scheme:dark}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#0e1019;color:var(--ink);font:16px 'Noto Serif','Cambria','Times New Roman',serif;color-scheme:dark}
 button.go{margin-top:18px;width:100%;font:600 16px system-ui;border:0;border-radius:26px;padding:14px;cursor:pointer;color:#1a1306;background:linear-gradient(135deg,#e4c98a,#b88a3a)}
 button.go:active{transform:scale(.99)}
 .b2{font:14px system-ui;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:22px;padding:10px 18px;cursor:pointer}
@@ -35,10 +35,10 @@ button.go:active{transform:scale(.99)}
 .res p{line-height:1.7;margin:6px 0;font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{font:13px system-ui;background:#0e1019;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
-.chip b{display:block;font:600 16px Georgia,serif;color:var(--gold2);margin-top:2px}
+.chip b{display:block;font:600 16px 'Noto Serif','Cambria','Times New Roman',serif;color:var(--gold2);margin-top:2px}
 .el-Kim{color:#d8d4c8}.el-Mộc{color:#7fc08a}.el-Thủy{color:#78a8e0}.el-Hỏa{color:#e07a5f}.el-Thổ{color:#d3a85f}
 .namecard{display:flex;gap:14px;align-items:center;background:#0e1019;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0}
-.score{min-width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:600 18px Georgia;color:var(--gold2)}
+.score{min-width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:600 18px 'Noto Serif','Cambria','Times New Roman',serif;color:var(--gold2)}
 .namecard .t{font-size:18px}.namecard .d{font:13px/1.55 system-ui;color:var(--mute);margin-top:3px}
 .bar{height:8px;border-radius:5px;background:#0e1019;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f8f86,#c9a45c)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
@@ -52,10 +52,10 @@ canvas{width:100%;max-width:380px;border-radius:8px;box-shadow:0 10px 34px rgba(
 .modal{position:fixed;inset:0;background:rgba(5,6,12,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal.on{display:flex}
 .box{background:var(--bg2);border:1px solid var(--gold);border-radius:16px;max-width:440px;width:100%;padding:24px;font-family:system-ui;max-height:92vh;overflow:auto}
-.box h3{font:400 24px Georgia;margin:0 0 6px;color:var(--gold2)}
+.box h3{font:400 24px 'Noto Serif','Cambria','Times New Roman',serif;margin:0 0 6px;color:var(--gold2)}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .plan{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#0e1019}
-.plan b{display:block;font:600 22px Georgia;color:var(--gold2);margin:4px 0}
+.plan b{display:block;font:600 22px 'Noto Serif','Cambria','Times New Roman',serif;color:var(--gold2);margin:4px 0}
 .box ul{padding-left:18px;color:#cfc9bb;font-size:14px;line-height:1.75}
 .box small{color:var(--mute)}
 footer{margin-top:28px;text-align:center;font:12.5px/1.7 system-ui;color:var(--mute)}
@@ -232,14 +232,14 @@ function drawCard(cv,c){
  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1c2140');g.addColorStop(.55,'#121420');g.addColorStop(1,'#2a1b26');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='#c9a45c';x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1;x.strokeRect(52,52,W-104,H-104);
  x.save();x.translate(W/2,170);x.strokeStyle='rgba(201,164,92,.55)';x.lineWidth=2;for(var r=20;r<=70;r+=25){x.beginPath();x.arc(0,0,r,0,7);x.stroke()}for(var i=0;i<8;i++){x.rotate(Math.PI/4);x.beginPath();x.moveTo(0,-70);x.lineTo(0,-96);x.stroke()}x.restore();
- x.textAlign='center';x.fillStyle='#c9a45c';x.font='28px Georgia,serif';x.fillText(c.kicker,W/2,300);
- x.fillStyle='#ece6d8';x.font='58px Georgia,serif';var y=wrap(x,c.title,W/2,380,820,70,2);
- x.fillStyle='#9a97a3';x.font='28px Georgia,serif';y=wrap(x,c.sub,W/2,y+6,820,40,2);
+ x.textAlign='center';x.fillStyle='#c9a45c';x.font="28px 'Noto Serif','Cambria','Times New Roman',serif";x.fillText(c.kicker,W/2,300);
+ x.fillStyle='#ece6d8';x.font="58px 'Noto Serif','Cambria','Times New Roman',serif";var y=wrap(x,c.title,W/2,380,820,70,2);
+ x.fillStyle='#9a97a3';x.font="28px 'Noto Serif','Cambria','Times New Roman',serif";y=wrap(x,c.sub,W/2,y+6,820,40,2);
  y+=20;x.textAlign='left';
- c.rows.forEach(function(r){if(y>1130)return;x.fillStyle='#c9a45c';x.font='26px Georgia,serif';x.fillText(r[0],120,y);x.fillStyle='#ece6d8';x.font='34px Georgia,serif';y=wrap(x,r[1],120,y+44,840,44,2)+14;x.strokeStyle='rgba(201,164,92,.25)';x.lineWidth=1;x.beginPath();x.moveTo(120,y-26);x.lineTo(W-120,y-26);x.stroke()});
+ c.rows.forEach(function(r){if(y>1130)return;x.fillStyle='#c9a45c';x.font="26px 'Noto Serif','Cambria','Times New Roman',serif";x.fillText(r[0],120,y);x.fillStyle='#ece6d8';x.font="34px 'Noto Serif','Cambria','Times New Roman',serif";y=wrap(x,r[1],120,y+44,840,44,2)+14;x.strokeStyle='rgba(201,164,92,.25)';x.lineWidth=1;x.beginPath();x.moveTo(120,y-26);x.lineTo(W-120,y-26);x.stroke()});
  x.textAlign='center';x.fillStyle='#9a97a3';x.font='22px system-ui,sans-serif';x.fillText('Chỉ mang tính giải trí',W/2,1250);
- x.fillStyle='#c9a45c';x.font='26px Georgia,serif';x.fillText('HUYỀN CƠ CÁC',W/2,1290);
- if(!isPro()){x.save();x.translate(W/2,H/2+60);x.rotate(-.5);x.fillStyle='rgba(236,230,216,.09)';x.font='bold 96px Georgia,serif';x.fillText('HUYỀN CƠ CÁC',0,0);x.font='40px system-ui';x.fillText('bản miễn phí',0,64);x.restore()}
+ x.fillStyle='#c9a45c';x.font="26px 'Noto Serif','Cambria','Times New Roman',serif";x.fillText('HUYỀN CƠ CÁC',W/2,1290);
+ if(!isPro()){x.save();x.translate(W/2,H/2+60);x.rotate(-.5);x.fillStyle='rgba(236,230,216,.09)';x.font="bold 96px 'Noto Serif','Cambria','Times New Roman',serif";x.fillText('HUYỀN CƠ CÁC',0,0);x.font='40px system-ui';x.fillText('bản miễn phí',0,64);x.restore()}
 }
 function cardBlock(id,c){var h='<canvas id="'+id+'"></canvas><div class="row"><button class="b2" data-dl="'+id+'">Tải thẻ về máy</button><button class="b2" data-sh="'+id+'">Chia sẻ</button></div>'+(isPro()?'':'<p style="text-align:center;font:12.5px system-ui;color:var(--mute)">Bản miễn phí có chữ mờ trên thẻ. Mở khóa để bỏ.</p>');return{html:h,draw:function(){drawCard(document.getElementById(id),c)}}}
 document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.dl){var cv=document.getElementById(t.dataset.dl),a=document.createElement('a');a.download='huyen-co-cac.png';a.href=cv.toDataURL('image/png');a.click()}
@@ -254,7 +254,7 @@ function elSpan(e){return'<span class="el-'+e+'">'+e+'</span>'}
 function pillars(p){return p.P.map(function(q){return q[0]+': '+CAN[q[1]]+' '+CHI[q[2]]}).join(' · ')}
 function cntChips(p){return Object.keys(p.cnt).map(function(k){return'<div class="chip">'+elSpan(k)+'<b>'+p.cnt[k]+'</b></div>'}).join('')}
 function chip(a,b){return'<div class="chip">'+a+'<b>'+b+'</b></div>'}
-function show(n,h,card){var r=document.getElementById('r'+n);r.innerHTML=h+(card?card.html:'');r.hidden=false;if(card)card.draw();r.scrollIntoView({behavior:'smooth',block:'start'})}
+function show(n,h,card){var r=document.getElementById('r'+n);r.innerHTML=h+(card?card.html:'');r.hidden=false;if(card){card.draw();if(document.fonts&&document.fonts.load)document.fonts.load('28px "Noto Serif"').then(card.draw).catch(function(){})}r.scrollIntoView({behavior:'smooth',block:'start'})}
 function err(n,m){document.getElementById('e'+n).textContent=m||''}
 
 /* --- Đặt tên --- */

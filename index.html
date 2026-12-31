@@ -3,17 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thiệp Tết có tên</title>
 <meta name="web-ver" content="20261231c">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet"><style>
 :root{--ink:#2a2420;--gold:#b08a3e;--red:#8c1d28;--bg:#faf6ef}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Noto Serif',serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif','Cambria','Times New Roman',serif}
 .wrap{max-width:980px;margin:auto;padding:22px 16px 60px}
 h1{font-weight:400;font-size:28px;margin:6px 0 2px;letter-spacing:.3px}
 .sub{color:#6b5f55;margin:0 0 20px;font-size:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;color:#6b5f55;margin:14px 0 5px;font-family:system-ui,sans-serif}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9ccb6;border-radius:8px;background:#fff;font:16px Georgia,'Times New Roman',serif;color:var(--ink)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9ccb6;border-radius:8px;background:#fff;font:16px 'Noto Serif','Cambria','Times New Roman',serif;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}textarea[readonly]{background:#f4efe5;color:#5a4f45}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpl{position:relative;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/5;padding:0}
@@ -30,9 +30,9 @@ button{font:15px system-ui,sans-serif;border:0;border-radius:24px;padding:12px 2
 .modal{position:fixed;inset:0;background:rgba(30,20,10,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal.on{display:flex}
 .card{background:#fff;border-radius:16px;max-width:430px;width:100%;padding:26px;font-family:system-ui,sans-serif}
-.card h2{font:400 24px Georgia,serif;margin:0 0 6px}
+.card h2{font:400 24px 'Noto Serif','Cambria','Times New Roman',serif;margin:0 0 6px}
 .card ul{padding-left:18px;color:#4a4036;font-size:14px;line-height:1.7}
-.price{font:600 30px Georgia;color:var(--red);margin:8px 0}
+.price{font:600 30px 'Noto Serif','Cambria','Times New Roman',serif;color:var(--red);margin:8px 0}
 .price small{font:13px system-ui;color:#7a6c5c;font-weight:400}
 .pay{background:#f6f0e4;border-radius:10px;padding:12px;font-size:13px;color:#5a4f45;margin:12px 0;line-height:1.6}
 .sig{margin-top:34px;text-align:right;color:#8a7a66;font-size:13px;font-style:italic}
@@ -105,18 +105,18 @@ function draw(c,W,H,wm){
  c.strokeStyle=t.ac;c.lineWidth=2*s;c.strokeRect(30*s,30*s,W-60*s,H-60*s);c.lineWidth=1*s;c.strokeRect(42*s,42*s,W-84*s,H-84*s);
  // hoa mai góc
  [[70,70],[W/s-70,70],[70,H/s-70],[W/s-70,H/s-70]].forEach(([x,y],i)=>{flower(c,x*s,y*s,26*s,t.fl);flower(c,(x+(x<360?44:-44))*s,(y+(y<450?20:-20))*s,13*s,t.fl);flower(c,(x+(x<360?16:-16))*s,(y+(y<450?48:-48))*s,10*s,t.fl)});
- c.textAlign='center';c.fillStyle=t.ac;c.font=`${18*s}px Georgia,'Times New Roman',serif`;
+ c.textAlign='center';c.fillStyle=t.ac;c.font=`${18*s}px 'Noto Serif','Cambria','Times New Roman',serif`;
  c.fillText('X U Â N   Đ I N H   M Ù I   ·   2 0 2 7',W/2,150*s);
- c.fillStyle=t.tx;c.font=`italic ${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Chúc Mừng',W/2,255*s);c.font=`${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Năm Mới',W/2,325*s);
+ c.fillStyle=t.tx;c.font=`italic ${62*s}px 'Noto Serif','Cambria','Times New Roman',serif`;c.fillText('Chúc Mừng',W/2,255*s);c.font=`${62*s}px 'Noto Serif','Cambria','Times New Roman',serif`;c.fillText('Năm Mới',W/2,325*s);
  c.strokeStyle=t.ac;c.lineWidth=1.5*s;c.beginPath();c.moveTo(W/2-70*s,358*s);c.lineTo(W/2+70*s,358*s);c.stroke();flower(c,W/2,358*s,9*s,t.fl);
- c.fillStyle=t.ac;c.font=`${20*s}px Georgia,'Times New Roman',serif`;c.fillText('Gửi '+($('to').value||'người thương'),W/2,410*s);
- c.fillStyle=t.tx;c.font=`${25*s}px Georgia,'Times New Roman',serif`;
+ c.fillStyle=t.ac;c.font=`${20*s}px 'Noto Serif','Cambria','Times New Roman',serif`;c.fillText('Gửi '+($('to').value||'người thương'),W/2,410*s);
+ c.fillStyle=t.tx;c.font=`${25*s}px 'Noto Serif','Cambria','Times New Roman',serif`;
  const y=wrap(c,$('msg').value,W/2,470*s,W-190*s,38*s);
- c.fillStyle=t.ac;c.font=`italic ${24*s}px Georgia,'Times New Roman',serif`;c.fillText('— '+($('from').value||'')+' —',W/2,Math.max(y+70*s,690*s));
- c.textAlign='right';c.fillStyle=t.ac;c.globalAlpha=.8;c.font=`italic ${15*s}px Georgia,'Times New Roman',serif`;c.fillText('Thiệp Tết có tên',W-62*s,H-62*s);c.globalAlpha=1;
- if(wm){c.save();c.translate(W/2,H/2);c.rotate(-.5);c.textAlign='center';c.fillStyle='rgba(255,255,255,.22)';c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.font=`bold ${54*s}px Georgia,'Times New Roman',serif`;for(const dy of[-170,0,170]){c.fillText('Thiệp Tết có tên · bản thử',0,dy*s);c.strokeText('Thiệp Tết có tên · bản thử',0,dy*s)}c.restore()}
+ c.fillStyle=t.ac;c.font=`italic ${24*s}px 'Noto Serif','Cambria','Times New Roman',serif`;c.fillText('— '+($('from').value||'')+' —',W/2,Math.max(y+70*s,690*s));
+ c.textAlign='right';c.fillStyle=t.ac;c.globalAlpha=.8;c.font=`italic ${15*s}px 'Noto Serif','Cambria','Times New Roman',serif`;c.fillText('Thiệp Tết có tên',W-62*s,H-62*s);c.globalAlpha=1;
+ if(wm){c.save();c.translate(W/2,H/2);c.rotate(-.5);c.textAlign='center';c.fillStyle='rgba(255,255,255,.22)';c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.font=`bold ${54*s}px 'Noto Serif','Cambria','Times New Roman',serif`;for(const dy of[-170,0,170]){c.fillText('Thiệp Tết có tên · bản thử',0,dy*s);c.strokeText('Thiệp Tết có tên · bản thử',0,dy*s)}c.restore()}
 }
-function render(){draw(cv.getContext('2d'),720,900,!pro)}
+function render(){if(document.fonts&&document.fonts.load&&!window.__f){window.__f=1;document.fonts.load('20px "Noto Serif"').then(render).catch(function(){})}draw(cv.getContext('2d'),720,900,!pro)}
 function thumbs(){const b=$('tpls');b.innerHTML='';T.forEach((t,i)=>{const d=document.createElement('div');d.className='tpl'+(i===sel?' on':'');d.style.background=`linear-gradient(135deg,${t.bg[0]},${t.bg[1]})`;d.innerHTML=(!t.free&&!pro?'<i class="lock">Khóa</i>':'')+`<span>${t.n}</span>`;d.onclick=()=>{if(!t.free&&!pro){open_();return}sel=i;thumbs();render()};b.appendChild(d)})}
 function ui(){$('msg').readOnly=!pro;$('lk').style.display=pro?'none':'';$('up').style.display=pro?'none':'';$('dl').textContent=pro?'Tải ảnh nét cao':'Tải ảnh miễn phí';$('note').innerHTML=pro?'<span class="ok">Đã mở khóa bản đầy đủ.</span>':'Bản miễn phí: 3 mẫu, ảnh nhỏ, có dấu mờ. Bản đầy đủ: 6 mẫu, ảnh nét 4K, không dấu mờ, tự sửa lời chúc.'}
 function open_(){$('md').classList.add('on')}
