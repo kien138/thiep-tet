@@ -77,12 +77,11 @@ footer{margin-top:28px;text-align:center;font:12.5px/1.7 system-ui;color:var(--m
 
 <section class="panel on" id="p1">
  <div class="fg">
-  <div><label>Họ của bé</label><input id="n_ho" placeholder="Ví dụ: Nguyễn" value=""></div>
-  <div><label>Tên đệm (bỏ trống để em gợi ý)</label><input id="n_dem" placeholder="Ví dụ: Gia"></div>
+  <div><label>Họ của bố (cũng là họ của bé)</label><input id="n_ho" placeholder="Ví dụ: Nguyễn" autocapitalize="words"></div>
+  <div><label>Tên đệm (bỏ trống để em gợi ý)</label><input id="n_dem" placeholder="Ví dụ: Gia" autocapitalize="words"></div>
   <div><label>Giới tính của bé</label><select id="n_gt"><option value="M">Bé trai</option><option value="F">Bé gái</option></select></div>
   <div><label>Ngày sinh hoặc ngày dự sinh</label><input type="date" id="n_ns"></div>
   <div><label>Giờ sinh (không bắt buộc)</label><select id="n_gio"></select></div>
-  <div><label>Họ của bố (để ghép tên, không bắt buộc)</label><input id="n_bo" placeholder="Bỏ trống nếu không cần"></div>
  </div>
  <button class="go" data-do="name">Gợi ý tên hợp mệnh</button>
  <div class="err" id="e1"></div><div class="res" id="r1" hidden></div>
@@ -175,6 +174,7 @@ var TOPICS=[['Tổng quát',-1,'Hãy chọn một việc quan trọng nhất và
 var POS3=['Quá khứ','Hiện tại','Gần tương lai'],POS5=['Quá khứ','Hiện tại','Gần tương lai','Điều nên làm','Kết quả'];
 
 /* ===== Hàm tính ===== */
+function cap(s){return s.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase()})}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toUpperCase()}
 function red(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split('').reduce(function(a,b){return a+ +b},0)}return n}
@@ -259,7 +259,7 @@ function err(n,m){document.getElementById('e'+n).textContent=m||''}
 
 /* --- Đặt tên --- */
 function doName(){
- err(1);var ho=document.getElementById('n_ho').value.trim(),dem=document.getElementById('n_dem').value.trim(),gt=document.getElementById('n_gt').value,ns=document.getElementById('n_ns').value,gio=gioOf('n_gio');
+ err(1);var ho=cap(document.getElementById('n_ho').value),dem=cap(document.getElementById('n_dem').value),gt=document.getElementById('n_gt').value,ns=document.getElementById('n_ns').value,gio=gioOf('n_gio');
  if(!ho){return err(1,'Hãy nhập họ của bé.')}if(!ns){return err(1,'Hãy chọn ngày sinh hoặc ngày dự sinh.')}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(ns)||parseDate(ns).y<1900||parseDate(ns).y>2100)return err(1,'Ngày chưa hợp lệ.');
  if(!charge('n|'+[ho,dem,gt,ns,gio].join('|')))return;
@@ -288,7 +288,7 @@ function doName(){
 
 /* --- Số mệnh --- */
 function doDest(){
- err(2);var ten=document.getElementById('d_ten').value.trim(),gt=document.getElementById('d_gt').value,ns=document.getElementById('d_ns').value,gio=gioOf('d_gio');
+ err(2);var ten=cap(document.getElementById('d_ten').value),gt=document.getElementById('d_gt').value,ns=document.getElementById('d_ns').value,gio=gioOf('d_gio');
  if(!ten)return err(2,'Hãy nhập họ và tên.');if(!ns||parseDate(ns).y<1900||parseDate(ns).y>2100)return err(2,'Hãy chọn ngày sinh hợp lệ.');
  if(!charge('d|'+[ten,gt,ns,gio].join('|')))return;
  var p=profile(ns,gio,gt),ex=numName(ten),su=numName(ten,'v'),pe=numName(ten,'c');
@@ -307,7 +307,7 @@ function doDest(){
 
 /* --- Ghép đôi --- */
 function doPair(){
- err(3);var t1=document.getElementById('g_t1').value.trim(),t2=document.getElementById('g_t2').value.trim(),n1=document.getElementById('g_n1').value,n2=document.getElementById('g_n2').value;
+ err(3);var t1=cap(document.getElementById('g_t1').value),t2=cap(document.getElementById('g_t2').value),n1=document.getElementById('g_n1').value,n2=document.getElementById('g_n2').value;
  if(!t1||!t2)return err(3,'Hãy nhập tên hai người.');if(!n1||!n2)return err(3,'Hãy chọn ngày sinh hai người.');
  if(!charge('g|'+[t1,t2,n1,n2].join('|')))return;
  var a=profile(n1,null,'M'),b=profile(n2,null,'F'),sc=28,why=[];
@@ -328,7 +328,7 @@ function doPair(){
 
 /* --- Bói bài --- */
 function doCard(){
- err(4);var ten=document.getElementById('b_ten').value.trim(),ns=document.getElementById('b_ns').value,cd=+document.getElementById('b_cd').value;
+ err(4);var ten=cap(document.getElementById('b_ten').value),ns=document.getElementById('b_ns').value,cd=+document.getElementById('b_cd').value;
  if(!ten)return err(4,'Hãy nhập tên của bạn.');if(!ns)return err(4,'Hãy chọn ngày sinh.');
  if(!charge('b|'+[ten,ns,cd].join('|')))return;
  var rnd=rng(hashStr(ten.toLowerCase()+ns+cd+dayKey())),deck=[];for(var i=0;i<52;i++)deck.push(i);
