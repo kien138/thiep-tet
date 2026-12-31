@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp Tết có tên</title>
+<meta name="web-ver" content="20261231c">
+<style>
+:root{--ink:#2a2420;--gold:#b08a3e;--red:#8c1d28;--bg:#faf6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Noto Serif',serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 60px}
+h1{font-weight:400;font-size:28px;margin:6px 0 2px;letter-spacing:.3px}
+.sub{color:#6b5f55;margin:0 0 20px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:#6b5f55;margin:14px 0 5px;font-family:system-ui,sans-serif}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9ccb6;border-radius:8px;background:#fff;font:16px Georgia,'Times New Roman',serif;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}textarea[readonly]{background:#f4efe5;color:#5a4f45}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tpl{position:relative;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/5;padding:0}
+.tpl.on{border-color:var(--gold)}
+.tpl .lock{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.6);color:#fff;font:11px system-ui;padding:2px 6px;border-radius:10px}
+.tpl span{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.88);font:11px system-ui;padding:3px;text-align:center}
+.pv{position:sticky;top:12px;text-align:center}
+canvas{width:100%;max-width:420px;border-radius:6px;box-shadow:0 10px 34px rgba(60,40,10,.22)}
+button{font:15px system-ui,sans-serif;border:0;border-radius:24px;padding:12px 22px;cursor:pointer}
+.b1{background:var(--ink);color:#fff}.b2{background:#fff;border:1px solid #cdbb98;color:var(--ink)}
+.b3{background:linear-gradient(135deg,#c9a24d,#a67c28);color:#fff}
+.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.free{font:13px system-ui;color:#7a6c5c;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(30,20,10,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.card{background:#fff;border-radius:16px;max-width:430px;width:100%;padding:26px;font-family:system-ui,sans-serif}
+.card h2{font:400 24px Georgia,serif;margin:0 0 6px}
+.card ul{padding-left:18px;color:#4a4036;font-size:14px;line-height:1.7}
+.price{font:600 30px Georgia;color:var(--red);margin:8px 0}
+.price small{font:13px system-ui;color:#7a6c5c;font-weight:400}
+.pay{background:#f6f0e4;border-radius:10px;padding:12px;font-size:13px;color:#5a4f45;margin:12px 0;line-height:1.6}
+.sig{margin-top:34px;text-align:right;color:#8a7a66;font-size:13px;font-style:italic}
+.ok{color:#2f6b3a;font:600 13px system-ui}
+</style></head><body><div class="wrap">
+<h1>Thiệp Tết có tên người nhận</h1>
+<p class="sub">Điền tên, chọn mẫu, tải ảnh gửi người thân trong 30 giây.</p>
+<div class="grid">
+<div>
+<label>Gửi cho (quan hệ)</label>
+<select id="rel"></select>
+<label>Tên người nhận</label>
+<input id="to" placeholder="Ví dụ: Bố Hùng / Cô Lan / Anh Nam" value="Bố Mẹ">
+<label>Tên người gửi</label>
+<input id="from" placeholder="Tên của bạn" value="Kiên">
+<label>Lời chúc <span id="lk" style="color:#a67c28">(mở khóa để tự sửa và đổi 3 kiểu)</span></label>
+<textarea id="msg" readonly></textarea>
+<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="b2" id="shuf">Đổi lời chúc khác</button></div>
+<label>Chọn mẫu</label>
+<div class="tpls" id="tpls"></div>
+
+</div>
+<div class="pv">
+<canvas id="cv" width="720" height="900"></canvas>
+<div class="row"><button class="b1" id="dl">Tải ảnh miễn phí</button><button class="b3" id="up">Mở khóa bản đẹp · 29.000đ</button></div>
+<div class="free" id="note">Bản miễn phí: 3 mẫu, ảnh nhỏ, có dấu mờ. Bản đầy đủ: 6 mẫu, ảnh nét 4K, không dấu mờ, tự sửa lời chúc.</div>
+</div></div></div>
+
+<div class="modal" id="md"><div class="card">
+<h2>Mở khóa bản đầy đủ</h2>
+<div class="price">29.000đ <small>một lần, dùng cả mùa Tết</small></div>
+<ul><li>3 mẫu cao cấp thêm (đen vàng, hồng phấn, xanh ngọc)</li><li>Ảnh nét cao, không dấu mờ</li><li>Tự sửa lời chúc, 3 kiểu cho mỗi người nhận</li></ul>
+<div class="pay"><b>Cách trả (bản thử, chưa thu tiền thật):</b><br>Quét mã VietQR chuyển khoản, nội dung ghi email. Sau khi nhận tiền, mã mở khóa được gửi về email trong ít phút.</div>
+<label>Nhập mã mở khóa</label>
+<input id="code" placeholder="Mã gồm chữ và số">
+<div id="cm" class="free"></div>
+<div class="row"><button class="b2" id="cl">Đóng</button><button class="b1" id="ap">Mở khóa</button></div>
+<div class="free">Bản thử: nhập <b>DEMO2027</b> để xem bản đầy đủ.</div>
+</div></div>
+
+<script>
+/* Mã mở khóa: bản thử dùng DEMO2027. Khi thu tiền thật, đổi sang mã riêng từng người mua (xem ghi chú giao kèm). */
+const CODES=['DEMO2027'];
+const REL={
+ 'Ông bà, bố mẹ':['Kính chúc ông bà, bố mẹ năm mới sức khỏe dồi dào, bình an trong từng ngày. Con cháu luôn ở bên và biết ơn rất nhiều.','Năm mới, con chúc bố mẹ thật nhiều niềm vui, ngủ ngon, ăn ngon và luôn tươi cười. Cả nhà mình sum vầy là Tết trọn vẹn nhất.','Một năm nữa trôi qua, con càng thấm hơn công ơn của bố mẹ. Chúc bố mẹ an yên, mạnh khỏe và thảnh thơi.'],
+ 'Thầy cô':['Nhân dịp xuân mới, em kính chúc thầy cô sức khỏe, bình an và nhiều niềm vui trong công việc. Em luôn nhớ ơn thầy cô.','Chúc thầy cô một năm mới an lành, thêm nhiều học trò ngoan và luôn giữ ngọn lửa nhiệt huyết.','Cảm ơn thầy cô đã dạy em điều hay lẽ phải. Chúc thầy cô năm mới tràn đầy sức khỏe và hạnh phúc.'],
+ 'Bạn bè':['Năm mới chúc bạn bình an, vui vẻ và làm được điều mình thích. Mong mình vẫn cùng nhau cười thật nhiều.','Chúc bạn năm mới ít lo âu, nhiều tiếng cười, sức khỏe vững vàng. Gặp nhau sớm nhé!','Một năm qua cảm ơn bạn đã luôn ở đó. Chúc bạn xuân này an nhiên và đủ đầy.'],
+ 'Đối tác, khách quý':['Nhân dịp năm mới, xin gửi lời chúc sức khỏe, an khang và thuận lợi đến anh chị. Cảm ơn sự tin tưởng đã dành cho nhau trong năm qua.','Kính chúc anh chị một năm mới bình an, công việc hanh thông và gia đình hạnh phúc.','Cảm ơn anh chị đã đồng hành. Chúc năm mới nhiều niềm vui và thêm nhiều dịp gặp gỡ.'],
+ 'Con cháu':['Năm mới chúc con khỏe mạnh, ngoan ngoãn và luôn tò mò với thế giới. Cả nhà thương con nhiều.','Chúc con một năm nhiều nụ cười, học điều mới mỗi ngày và luôn biết yêu thương mọi người.','Tết này con lớn thêm một tuổi. Chúc con vui chơi thật đã và luôn thấy mình được yêu thương.'],
+ 'Vợ, chồng, người thương':['Một năm nữa có em/anh bên cạnh là điều may mắn nhất. Chúc chúng mình bình an và cùng nhau thật nhiều.','Năm mới chúc người thương sức khỏe, nhẹ lòng và luôn mỉm cười. Cảm ơn vì đã cùng nhau đi qua một năm.','Chúc cả nhà mình một năm đủ đầy tiếng cười. Có người cùng về nhà là Tết rồi.']
+};
+const T=[
+ {n:'Đỏ vàng cổ điển',free:1,bg:['#a3212d','#6f1019'],ac:'#e8c46b',tx:'#fbe9c4',fl:'#f2c84b'},
+ {n:'Kem trang nhã',free:1,bg:['#fbf5e8','#efe3c9'],ac:'#9c7a30',tx:'#4a3a24',fl:'#d9a728'},
+ {n:'Xanh đêm',free:1,bg:['#16284a','#0b1630'],ac:'#d9c07a',tx:'#f1ead6',fl:'#e8c46b'},
+ {n:'Đen vàng',free:0,bg:['#1c1a18','#0a0908'],ac:'#caa24b',tx:'#f0e2c0',fl:'#caa24b'},
+ {n:'Hồng phấn',free:0,bg:['#f8e3df','#efc9c4'],ac:'#9a4b4f',tx:'#5a2c30',fl:'#e0a63a'},
+ {n:'Xanh ngọc',free:0,bg:['#2f5d55','#1d403a'],ac:'#e0c882',tx:'#f3eedb',fl:'#f0d36e'}
+];
+let sel=0,vi=0,pro=localStorage.getItem('tet27')==='1';
+const $=id=>document.getElementById(id),cv=$('cv');
+const relS=$('rel');Object.keys(REL).forEach(k=>relS.add(new Option(k)));
+function msgs(){return REL[relS.value]}
+function setMsg(){const m=msgs();$('msg').value=m[pro?vi%3:0]}
+function flower(c,x,y,r,col){c.save();c.translate(x,y);c.fillStyle=col;for(let i=0;i<5;i++){c.rotate(Math.PI*2/5);c.beginPath();c.ellipse(0,-r*.62,r*.42,r*.62,0,0,7);c.fill()}c.fillStyle='rgba(120,40,20,.85)';c.beginPath();c.arc(0,0,r*.2,0,7);c.fill();c.restore()}
+function wrap(c,t,x,y,w,lh){const ws=t.split(' ');let l='';for(const a of ws){const s=l+a+' ';if(c.measureText(s).width>w&&l){c.fillText(l.trim(),x,y);y+=lh;l=a+' '}else l=s}c.fillText(l.trim(),x,y);return y}
+function draw(c,W,H,wm){
+ const t=T[sel],s=W/720;
+ const g=c.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle=t.ac;c.lineWidth=2*s;c.strokeRect(30*s,30*s,W-60*s,H-60*s);c.lineWidth=1*s;c.strokeRect(42*s,42*s,W-84*s,H-84*s);
+ // hoa mai góc
+ [[70,70],[W/s-70,70],[70,H/s-70],[W/s-70,H/s-70]].forEach(([x,y],i)=>{flower(c,x*s,y*s,26*s,t.fl);flower(c,(x+(x<360?44:-44))*s,(y+(y<450?20:-20))*s,13*s,t.fl);flower(c,(x+(x<360?16:-16))*s,(y+(y<450?48:-48))*s,10*s,t.fl)});
+ c.textAlign='center';c.fillStyle=t.ac;c.font=`${18*s}px Georgia,'Times New Roman',serif`;
+ c.fillText('X U Â N   Đ I N H   M Ù I   ·   2 0 2 7',W/2,150*s);
+ c.fillStyle=t.tx;c.font=`italic ${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Chúc Mừng',W/2,255*s);c.font=`${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Năm Mới',W/2,325*s);
+ c.strokeStyle=t.ac;c.lineWidth=1.5*s;c.beginPath();c.moveTo(W/2-70*s,358*s);c.lineTo(W/2+70*s,358*s);c.stroke();flower(c,W/2,358*s,9*s,t.fl);
+ c.fillStyle=t.ac;c.font=`${20*s}px Georgia,'Times New Roman',serif`;c.fillText('Gửi '+($('to').value||'người thương'),W/2,410*s);
+ c.fillStyle=t.tx;c.font=`${25*s}px Georgia,'Times New Roman',serif`;
+ const y=wrap(c,$('msg').value,W/2,470*s,W-190*s,38*s);
+ c.fillStyle=t.ac;c.font=`italic ${24*s}px Georgia,'Times New Roman',serif`;c.fillText('— '+($('from').value||'')+' —',W/2,Math.max(y+70*s,690*s));
+ c.textAlign='right';c.fillStyle=t.ac;c.globalAlpha=.8;c.font=`italic ${15*s}px Georgia,'Times New Roman',serif`;c.fillText('Thiệp Tết có tên',W-62*s,H-62*s);c.globalAlpha=1;
+ if(wm){c.save();c.translate(W/2,H/2);c.rotate(-.5);c.textAlign='center';c.fillStyle='rgba(255,255,255,.22)';c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.font=`bold ${54*s}px Georgia,'Times New Roman',serif`;for(const dy of[-170,0,170]){c.fillText('Thiệp Tết có tên · bản thử',0,dy*s);c.strokeText('Thiệp Tết có tên · bản thử',0,dy*s)}c.restore()}
+}
+function render(){draw(cv.getContext('2d'),720,900,!pro)}
+function thumbs(){const b=$('tpls');b.innerHTML='';T.forEach((t,i)=>{const d=document.createElement('div');d.className='tpl'+(i===sel?' on':'');d.style.background=`linear-gradient(135deg,${t.bg[0]},${t.bg[1]})`;d.innerHTML=(!t.free&&!pro?'<i class="lock">Khóa</i>':'')+`<span>${t.n}</span>`;d.onclick=()=>{if(!t.free&&!pro){open_();return}sel=i;thumbs();render()};b.appendChild(d)})}
+function ui(){$('msg').readOnly=!pro;$('lk').style.display=pro?'none':'';$('up').style.display=pro?'none':'';$('dl').textContent=pro?'Tải ảnh nét cao':'Tải ảnh miễn phí';$('note').innerHTML=pro?'<span class="ok">Đã mở khóa bản đầy đủ.</span>':'Bản miễn phí: 3 mẫu, ảnh nhỏ, có dấu mờ. Bản đầy đủ: 6 mẫu, ảnh nét 4K, không dấu mờ, tự sửa lời chúc.'}
+function open_(){$('md').classList.add('on')}
+$('up').onclick=open_;$('cl').onclick=()=>$('md').classList.remove('on');
+$('ap').onclick=()=>{const v=$('code').value.trim().toUpperCase();if(CODES.includes(v)){pro=true;localStorage.setItem('tet27','1');$('md').classList.remove('on');ui();thumbs();render();setMsg();render()}else $('cm').textContent='Mã chưa đúng, bạn kiểm tra lại giúp mình nhé.'};
+$('shuf').onclick=()=>{if(!pro){open_();return}vi++;setMsg();render()};
+$('dl').onclick=()=>{const W=pro?2160:720,H=pro?2700:900,c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'),W,H,!pro);const a=document.createElement('a');a.download='thiep-tet-2027.png';a.href=c.toDataURL('image/png');a.click()};
+['to','from','msg'].forEach(i=>$(i).addEventListener('input',render));
+relS.onchange=()=>{vi=0;setMsg();render()};
+setMsg();ui();thumbs();render();
+</script></body></html>
