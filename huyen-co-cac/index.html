@@ -99,12 +99,12 @@ footer{margin-top:28px;text-align:center;font:12.5px/1.7 system-ui;color:var(--m
 
 <section class="panel" id="p3">
  <div class="fg">
-  <div><label>Tên người thứ nhất</label><input id="g_t1" placeholder="Tên của bạn"></div>
-  <div><label>Tên người thứ hai</label><input id="g_t2" placeholder="Tên người ấy"></div>
+  <div><label>Họ và tên đầy đủ người thứ nhất</label><input id="g_t1" placeholder="Ví dụ: Nguyễn Văn An" autocapitalize="words"></div>
+  <div><label>Họ và tên đầy đủ người thứ hai</label><input id="g_t2" placeholder="Ví dụ: Trần Thị Bình" autocapitalize="words"></div>
   <div><label>Ngày sinh người thứ nhất</label><input type="date" id="g_n1"></div>
   <div><label>Ngày sinh người thứ hai</label><input type="date" id="g_n2"></div>
  </div>
- <button class="go" data-do="pair">Xem hai người hợp nhau không</button>
+ <p class="sub" style="margin:10px 0 0;font-size:13px">Nên nhập đủ họ, đệm và tên vì số tên theo thần số học tính trên cả họ tên. Chỉ nhập tên thì vẫn ra kết quả nhưng phần số tên kém chính xác.</p><button class="go" data-do="pair">Xem hai người hợp nhau không</button>
  <div class="err" id="e3"></div><div class="res" id="r3" hidden></div>
 </section>
 
