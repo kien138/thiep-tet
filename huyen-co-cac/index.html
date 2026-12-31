@@ -77,8 +77,7 @@ footer{margin-top:28px;text-align:center;font:12.5px/1.7 system-ui;color:var(--m
 
 <section class="panel on" id="p1">
  <div class="fg">
-  <div><label>Họ của bố (cũng là họ của bé)</label><input id="n_ho" placeholder="Ví dụ: Nguyễn" autocapitalize="words"></div>
-  <div><label>Tên đệm (bỏ trống để em gợi ý)</label><input id="n_dem" placeholder="Ví dụ: Gia" autocapitalize="words"></div>
+  <div><label>Họ của bố (cũng là họ của bé)</label><input id="n_ho" list="hoList" placeholder="Ví dụ: Nguyễn" autocapitalize="words"><datalist id="hoList"></datalist></div>
   <div><label>Giới tính của bé</label><select id="n_gt"><option value="M">Bé trai</option><option value="F">Bé gái</option></select></div>
   <div><label>Ngày sinh hoặc ngày dự sinh</label><input type="date" id="n_ns"></div>
   <div><label>Giờ sinh (không bắt buộc)</label><select id="n_gio"></select></div>
@@ -161,12 +160,11 @@ var NHATCHU=['Giáp mộc: thẳng thắn như cây đại thụ, có chí hư�
 var SO={1:'Người tiên phong: độc lập, thích tự quyết, hợp khởi nghiệp.',2:'Người kết nối: nhạy cảm, hợp tác tốt, giỏi lắng nghe.',3:'Người truyền cảm hứng: vui vẻ, sáng tạo, có duyên ăn nói.',4:'Người xây nền: kỷ luật, đáng tin, làm việc có hệ thống.',5:'Người tự do: thích thay đổi, linh hoạt, ham trải nghiệm.',6:'Người chăm lo: trách nhiệm với gia đình, yêu cái đẹp, giàu lòng nhân.',7:'Người tìm hiểu: ưa suy ngẫm, có chiều sâu, thích sự tĩnh lặng.',8:'Người thành tựu: có tầm nhìn tài chính, tham vọng, biết quản trị.',9:'Người nhân văn: rộng lượng, lý tưởng, muốn giúp đời.',11:'Số bậc thầy 11: trực giác nhạy, truyền cảm hứng, đôi khi căng thẳng thần kinh.',22:'Số bậc thầy 22: người kiến tạo, biến ý tưởng lớn thành việc thật.',33:'Số bậc thầy 33: người thầy, tận tụy, sống vì cộng đồng.'};
 var NHOM={1:1,5:1,7:1,2:2,4:2,8:2,3:3,6:3,9:3,11:2,22:2,33:3};
 var PY={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
-var NAMES=('Bảo|U|Kim|báu vật, điều quý giá;Ngân|F|Kim|bạc, vẻ sáng trong;Kim|U|Kim|vàng, bền vững;Cương|M|Kim|cứng cỏi, kiên định;Nghĩa|M|Kim|ngay thẳng, trọng tình nghĩa;Khải|M|Kim|khúc khải hoàn, chiến thắng;Châu|F|Kim|hạt ngọc châu;Ngọc|F|Kim|ngọc quý, trong sáng;Trân|F|Kim|trân quý;Cẩm|F|Kim|gấm vóc, đẹp và quý;Thắng|M|Kim|chiến thắng;Lợi|M|Kim|thuận lợi, hanh thông;'+
-'Lâm|M|Mộc|rừng xanh, vững vàng;Tùng|M|Mộc|cây tùng chịu sương gió;Bách|M|Mộc|cây bách vững chãi;Trúc|U|Mộc|cây trúc thanh cao;Mai|F|Mộc|hoa mai, sức bền;Lan|F|Mộc|hoa lan thanh nhã;Liễu|F|Mộc|liễu mềm mại;Quế|F|Mộc|hương quế, quý phái;Đào|F|Mộc|hoa đào, tươi tắn;Cúc|F|Mộc|hoa cúc, giản dị;Thảo|F|Mộc|cỏ xanh, hiền thảo;Huệ|F|Mộc|hoa huệ, nhân ái;Kiệt|M|Mộc|tài giỏi xuất chúng;Hương|F|Mộc|hương thơm;Xuân|U|Mộc|mùa xuân, sức sống;Phương|F|Mộc|hương thơm, phương hướng tốt;'+
-'Hải|M|Thủy|biển cả, rộng lượng;Giang|U|Thủy|dòng sông;Hà|F|Thủy|con sông hiền;Thủy|F|Thủy|nước, dịu dàng;Băng|F|Thủy|băng, trong sáng;Sương|F|Thủy|giọt sương mai;Uyên|F|Thủy|sâu sắc, uyên bác;Vũ|M|Thủy|mưa, cũng là uy vũ;Tuyền|F|Thủy|dòng suối nguồn;Lam|U|Thủy|sắc xanh lam;Nguyên|U|Thủy|khởi đầu, nguyên vẹn;Thanh|U|Thủy|trong sạch, thanh cao;Vân|F|Thủy|áng mây;Trí|M|Thủy|thông tuệ;'+
-'Minh|U|Hỏa|sáng suốt;Nhật|M|Hỏa|mặt trời;Quang|M|Hỏa|ánh sáng, rạng rỡ;Huy|M|Hỏa|rực rỡ, huy hoàng;Hồng|F|Hỏa|sắc hồng, phúc lành;Đan|F|Hỏa|sắc đỏ son, tinh túy;Dương|M|Hỏa|ánh dương;Ánh|F|Hỏa|ánh sáng dịu;Hạ|F|Hỏa|mùa hạ rực nắng;Nam|M|Hỏa|phương Nam, nam tính;Đăng|M|Hỏa|ngọn đèn dẫn lối;Tâm|U|Hỏa|tấm lòng;Hân|F|Hỏa|hân hoan;'+
-'Sơn|M|Thổ|núi, vững chãi;Thạch|M|Thổ|đá bền;Bình|U|Thổ|bình yên;An|U|Thổ|bình an;Kiên|M|Thổ|kiên định;Trung|M|Thổ|trung thực;Thành|U|Thổ|thành đạt;Đạt|U|Thổ|đạt được mong ước;Yên|F|Thổ|yên ả;Khang|U|Thổ|khỏe mạnh, thịnh vượng;Cát|U|Thổ|may mắn;Hòa|U|Thổ|hòa thuận;Vinh|M|Thổ|vinh quang;Gia|U|Thổ|gia đình, nhà;Phúc|U|Thổ|phúc lành').split(';').map(function(s){var a=s.split('|');return{n:a[0],g:a[1],e:a[2],m:a[3]}});
-var DEM={M:['Gia','Minh','Bảo','Quang','Hoàng','Đức','Anh'],F:['Ngọc','Khánh','Bảo','Gia','Thảo','Mỹ','Diệu']};
+var HO=('Nguyễn|阮|12;Trần|陳|16;Lê|黎|15;Phạm|範|15;Hoàng|黃|12;Huỳnh|黃|12;Phan|潘|16;Vũ|武|8;Võ|武|8;Đặng|鄧|19;Bùi|裴|14;Đỗ|杜|7;Hồ|胡|9;Ngô|吳|7;Dương|楊|13;Lý|李|7;Đinh|丁|2;Đoàn|段|9;Lương|梁|11;Trương|張|11;Trịnh|鄭|19;Vương|王|4;Lâm|林|8;Mai|梅|11;Tạ|謝|17;Tô|蘇|22;Cao|高|10;Hà|何|7;Phùng|馮|12;Chu|周|8;Châu|周|8;Lưu|劉|15;Đào|陶|16;Tống|宋|7;Thái|蔡|17;Triệu|趙|14;Lục|陸|16;Quách|郭|15;Từ|徐|10;Diệp|葉|15;Hứa|許|11;Kiều|喬|12;La|羅|19').split(';').map(function(s){var a=s.split('|');return{n:a[0],h:a[1],k:+a[2]}});
+var TEN=('Bảo|寶|20|U|Kim|báu vật, điều quý giá;Ngân|銀|14|F|Kim|bạc, vẻ sáng trong;Kim|金|8|U|Kim|vàng, bền vững;Cương|剛|10|M|Kim|cứng cỏi, kiên định;Nghĩa|義|13|M|Kim|ngay thẳng, trọng tình nghĩa;Khải|凱|12|M|Kim|khúc khải hoàn, chiến thắng;Châu|珠|10|F|Kim|hạt ngọc châu;Ngọc|玉|5|F|Kim|ngọc quý, trong sáng;Trân|珍|9|F|Kim|trân quý;Cẩm|錦|16|F|Kim|gấm vóc, đẹp và quý;Thắng|勝|12|M|Kim|chiến thắng;Lợi|利|7|M|Kim|thuận lợi, hanh thông;Lâm|林|8|M|Mộc|rừng xanh, vững vàng;Tùng|松|8|M|Mộc|cây tùng chịu sương gió;Bách|柏|9|M|Mộc|cây bách vững chãi;Trúc|竹|6|U|Mộc|cây trúc thanh cao;Mai|梅|11|F|Mộc|hoa mai, sức bền;Lan|蘭|19|F|Mộc|hoa lan thanh nhã;Liễu|柳|9|F|Mộc|liễu mềm mại;Quế|桂|10|F|Mộc|hương quế, quý phái;Đào|桃|10|F|Mộc|hoa đào tươi tắn;Cúc|菊|12|F|Mộc|hoa cúc giản dị;Thảo|草|12|F|Mộc|cỏ xanh, hiền thảo;Huệ|蕙|18|F|Mộc|hoa huệ, nhân ái;Kiệt|傑|12|M|Mộc|tài giỏi xuất chúng;Hương|香|9|F|Mộc|hương thơm;Xuân|春|9|U|Mộc|mùa xuân, sức sống;Phương|芳|10|F|Mộc|hương thơm, tiếng thơm;Hải|海|11|M|Thủy|biển cả, rộng lượng;Giang|江|7|U|Thủy|dòng sông;Hà|河|8|F|Thủy|con sông hiền;Thủy|水|4|F|Thủy|nước, dịu dàng;Băng|冰|6|F|Thủy|băng, trong sáng;Sương|霜|17|F|Thủy|giọt sương;Uyên|淵|12|F|Thủy|sâu sắc, uyên bác;Vũ|雨|8|M|Thủy|mưa, ân huệ trời;Tuyền|泉|9|F|Thủy|dòng suối nguồn;Lam|藍|18|U|Thủy|sắc xanh lam;Nguyên|源|14|U|Thủy|nguồn cội, khởi đầu;Thanh|清|12|U|Thủy|trong sạch, thanh cao;Vân|雲|12|F|Thủy|áng mây;Trí|智|12|M|Thủy|thông tuệ;Minh|明|8|U|Hỏa|sáng suốt;Nhật|日|4|M|Hỏa|mặt trời;Quang|光|6|M|Hỏa|ánh sáng, rạng rỡ;Huy|輝|15|M|Hỏa|rực rỡ, huy hoàng;Hồng|紅|9|F|Hỏa|sắc hồng, phúc lành;Đan|丹|4|F|Hỏa|sắc đỏ son, tinh túy;Dương|陽|12|M|Hỏa|ánh dương;Ánh|映|9|F|Hỏa|ánh sáng dịu;Hạ|夏|10|F|Hỏa|mùa hạ rực nắng;Nam|南|9|M|Hỏa|phương Nam, nam tính;Đăng|燈|16|M|Hỏa|ngọn đèn dẫn lối;Tâm|心|4|U|Hỏa|tấm lòng;Hân|欣|8|F|Hỏa|hân hoan;Sơn|山|3|M|Thổ|núi, vững chãi;Thạch|石|5|M|Thổ|đá bền;Bình|平|5|U|Thổ|bình yên;An|安|6|U|Thổ|bình an;Kiên|堅|11|M|Thổ|kiên định;Trung|忠|8|M|Thổ|trung thực, trung thành;Thành|成|6|U|Thổ|thành đạt;Đạt|達|16|U|Thổ|đạt được mong ước;Yên|嫣|14|F|Thổ|duyên dáng, tươi đẹp;Khang|康|11|U|Thổ|khỏe mạnh, thịnh vượng;Cát|吉|6|U|Thổ|may mắn;Hòa|和|8|U|Thổ|hòa thuận;Vinh|榮|14|M|Thổ|vinh quang;Gia|家|10|U|Thổ|nhà, gia đình;Phúc|福|14|U|Thổ|phúc lành').split(';').map(function(s){var a=s.split('|');return{n:a[0],h:a[1],k:+a[2],g:a[3],e:a[4],m:a[5]}});
+var DEMT=('Gia|家|10|U|Thổ|nhà, gia đình;Minh|明|8|U|Hỏa|sáng;Bảo|寶|20|U|Kim|quý báu;Anh|英|8|U|Mộc|tinh anh, tài giỏi;Quang|光|6|M|Hỏa|ánh sáng;Hoàng|皇|9|M|Thổ|huy hoàng;Đức|德|15|M|Mộc|đạo đức;Thiên|天|4|M|Hỏa|trời;Hữu|有|6|M|Mộc|có, đầy đủ;Trọng|重|9|M|Thổ|coi trọng;Thế|世|5|M|Thổ|đời, thế hệ;Văn|文|4|M|Thủy|văn hóa, chữ nghĩa;Đình|庭|10|M|Thổ|nền nếp, sân nhà;Ngọc|玉|5|F|Kim|ngọc quý;Khánh|慶|15|F|Hỏa|mừng, phúc;Thảo|草|12|F|Mộc|cỏ xanh, hiền thảo;Mỹ|美|9|F|Thổ|đẹp;Diệu|妙|7|F|Thủy|kỳ diệu;Thanh|清|12|F|Thủy|trong trẻo;Bích|碧|14|F|Thủy|ngọc bích xanh').split(';').map(function(s){var a=s.split('|');return{n:a[0],h:a[1],k:+a[2],g:a[3],e:a[4],m:a[5]}});
+var HID=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+var CAT=[1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81],BAN=[30,38,42,49,50,51,55,58,73,75,77,78];
 var RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 var RANKTXT=['khởi đầu mới, một cánh cửa vừa mở','sự ghép đôi, cần cân bằng và một lời đồng thuận','niềm vui nhỏ, tin tốt từ người quen','ổn định, nên giữ nhịp và đừng vội đổi','biến động nhẹ, buộc phải thích nghi','hòa giải, đường đi dần êm trở lại','cân nhắc kỹ, còn điều chưa nói hết','chuyển động nhanh, việc dồn về một lúc','gần chạm đích, cần thêm chút kiên nhẫn','trọn một chu kỳ, thành quả hiện ra','người trẻ hoặc một tin nhắn mang đến cơ hội','người phụ nữ khéo léo, nhạy cảm, có sức ảnh hưởng','người đàn ông chững chạc, biết quyết và che chở'];
 var SUITS=[['♥','Cơ','tình cảm','Về tình cảm: lòng người là chuyện chính lúc này.'],['♦','Rô','tiền bạc','Về tiền bạc: để ý dòng tiền và giá trị thật.'],['♣','Chuồn','công việc','Về công việc: hành động và các mối quan hệ làm ăn là trọng tâm.'],['♠','Bích','thử thách','Về thử thách: cẩn trọng, đừng quyết định lúc nóng giận.']];
@@ -195,16 +193,27 @@ function profile(v,gio,gt){
  if(gio!==null&&gio!==undefined){var hz=Math.floor(((gio+1)%24)/2);P.push(['Giờ',((dc%5)*2+hz)%10,hz])}
  var n=0;for(var k=0;k<60;k++){if(k%10===yc&&k%12===yz){n=k;break}}
  var np=NAPAM[Math.floor(n/2)],menh=ELMAP[np.split(' ').pop()];
- var cnt={Kim:0,Thủy:0,Mộc:0,Hỏa:0,Thổ:0};P.forEach(function(p){cnt[CANEL[p[1]]]++;cnt[CHIEL[p[2]]]++});
- var dm=CANEL[dc],tot=P.length*2,sup=cnt[dm]+cnt[mother(dm)],strong=sup/tot>0.5;
- var dung=strong?sinh(dm):mother(dm),dung2=strong?khac(dm):dm;
+ var st=strength(P,dc,mz),cnt=st.w,dm=st.dm,strong=st.strong,dung=st.dung,dung2=st.dung2;
  var s=String(Y%100).split('').reduce(function(a,b){return a+ +b},0);s=red2(s);
  var cp;if(Y<2000)cp=gt==='M'?10-s:s+5;else cp=gt==='M'?9-s:s+6;cp=red2(cp);if(cp===5)cp=gt==='M'?2:8;
  var lp=red(red(D.d)+red(D.m)+red(D.y));
  var z='Ma Kết',zi=ZOD[0];for(var j=0;j<ZOD.length;j++){var q=ZOD[j];if(D.m>q[1]||(D.m===q[1]&&D.d>=q[2])){z=q[0];zi=q}}
  if(D.m===1&&D.d<20){z='Ma Kết';zi=ZOD[0]}
- return{D:D,Y:Y,P:P,yc:yc,yz:yz,np:np,menh:menh,cnt:cnt,dm:dm,dc:dc,strong:strong,dung:dung,dung2:dung2,cp:cp,cpName:CUNGPHI[cp],huong:DONG.indexOf(cp)>=0?'Đông tứ mệnh':'Tây tứ mệnh',lp:lp,zod:z,zodEl:zi[3],tuoi:CAN[yc]+' '+CHI[yz],con:CHI[yz]};
+ return{st:st,D:D,Y:Y,P:P,yc:yc,yz:yz,np:np,menh:menh,cnt:cnt,dm:dm,dc:dc,strong:strong,dung:dung,dung2:dung2,cp:cp,cpName:CUNGPHI[cp],huong:DONG.indexOf(cp)>=0?'Đông tứ mệnh':'Tây tứ mệnh',lp:lp,zod:z,zodEl:zi[3],tuoi:CAN[yc]+' '+CHI[yz],con:CHI[yz]};
 }
+function ctrl(e){return EL[(EL.indexOf(e)+3)%5]}
+function strength(P,dc,mz){
+ var w={Kim:0,Thủy:0,Mộc:0,Hỏa:0,Thổ:0},sw=[1,1.2,0,1],bw=[1,3,1.5,1.2],HW=[[1],[.7,.3],[.6,.3,.1]],k,tot=0;
+ P.forEach(function(q,i){if(sw[i])w[CANEL[q[1]]]+=sw[i];var h=HID[q[2]];h.forEach(function(c,j){w[CANEL[c]]+=bw[i]*HW[h.length-1][j]})});
+ for(k in w)tot+=w[k];
+ var dm=CANEL[dc],sup=w[dm]+w[mother(dm)],ratio=sup/tot,strong=ratio>=0.5,lenh=CHIEL[mz],dacLenh=(lenh===dm||lenh===mother(dm));
+ var c=strong?[[sinh(dm),.3],[khac(dm),.2],[ctrl(dm),.25]]:[[mother(dm),.3],[dm,.2]];
+ var cold=[11,0,1].indexOf(mz)>=0,hot=[5,6,7].indexOf(mz)>=0,dieu=null;
+ if(cold){dieu='Hỏa';c.push(['Hỏa',.3])}if(hot){dieu='Thủy';c.push(['Thủy',.25])}
+ var sc={};c.forEach(function(x){sc[x[0]]=(sc[x[0]]||0)+x[1]});
+ var list=Object.keys(sc).map(function(e){return[e,sc[e]+(1-w[e]/tot)*0.6]}).sort(function(a,b){return b[1]-a[1]});
+ var ky=strong?[mother(dm),dm]:[ctrl(dm),khac(dm)];
+ return{w:w,tot:tot,ratio:ratio,strong:strong,dm:dm,dung:list[0][0],dung2:list[1]?list[1][0]:null,ky:ky,lenh:lenh,dacLenh:dacLenh,dieu:dieu}}
 function red2(n){while(n>9)n=String(n).split('').reduce(function(a,b){return a+ +b},0);return n}
 function relEl(a,b){if(a===b)return['hòa',a+' và '+b+' cùng hành, hiểu nhau, dễ đồng cảm',12];if(sinh(a)===b)return['sinh',a+' sinh '+b+', một bên nâng đỡ bên kia',20];if(sinh(b)===a)return['sinh',b+' sinh '+a+', một bên nâng đỡ bên kia',20];if(khac(a)===b||khac(b)===a)return['khắc',a+' và '+b+' tương khắc, cần nhường nhịn',-5];return['thường','hai hành không trực tiếp sinh khắc',8]}
 function relChi(a,b){var s=Math.min(a,b),l=Math.max(a,b);if(a===b)return['cùng tuổi, dễ hiểu nhau nhưng dễ cứng đầu như nhau',5];var luc=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];for(var i=0;i<luc.length;i++)if(luc[i][0]===s&&luc[i][1]===l)return['lục hợp, nhóm hợp bền chặt',25];if(a%4===b%4)return['tam hợp, cùng nhóm hợp, dễ đồng hành',20];if(l-s===6)return['tương xung, khác nhịp, cần kiên nhẫn',-20];return['không xung không hợp, tùy cách đối xử',8]}
@@ -247,42 +256,64 @@ document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dat
 
 /* ===== Giao diện ===== */
 function opts(id){var s=document.getElementById(id);GIOLIST.forEach(function(g,i){var o=document.createElement('option');o.value=i;o.textContent=g;s.appendChild(o)})}
-['n_gio','d_gio'].forEach(opts);
+['n_gio','d_gio'].forEach(opts);HO.forEach(function(x){var o=document.createElement('option');o.value=x.n;document.getElementById('hoList').appendChild(o)});
 document.getElementById('tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t===b)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)})};
 function gioOf(id){var v=+document.getElementById(id).value;return v?GIOHR[v]:null}
 function elSpan(e){return'<span class="el-'+e+'">'+e+'</span>'}
 function pillars(p){return p.P.map(function(q){return q[0]+': '+CAN[q[1]]+' '+CHI[q[2]]}).join(' · ')}
-function cntChips(p){return Object.keys(p.cnt).map(function(k){return'<div class="chip">'+elSpan(k)+'<b>'+p.cnt[k]+'</b></div>'}).join('')}
+function cntChips(p){return Object.keys(p.cnt).map(function(k){return'<div class="chip">'+elSpan(k)+'<b>'+p.cnt[k].toFixed(1)+'</b></div>'}).join('')}
 function chip(a,b){return'<div class="chip">'+a+'<b>'+b+'</b></div>'}
 function show(n,h,card){var r=document.getElementById('r'+n);r.innerHTML=h+(card?card.html:'');r.hidden=false;if(card){card.draw();if(document.fonts&&document.fonts.load)document.fonts.load('28px "Noto Serif"').then(card.draw).catch(function(){})}r.scrollIntoView({behavior:'smooth',block:'start'})}
 function err(n,m){document.getElementById('e'+n).textContent=m||''}
 
 /* --- Đặt tên --- */
+function toneOf(w){var d=w.normalize('NFD');return /[\u0301\u0309\u0303\u0323]/.test(d)?'T':'B'}
+function elOfNum(n){var d=n%10;return d===1||d===2?'Mộc':d===3||d===4?'Hỏa':d===5||d===6?'Thổ':d===7||d===8?'Kim':'Thủy'}
+function lk(n){n=n>81?n-80:n;return CAT.indexOf(n)>=0?2:BAN.indexOf(n)>=0?1:0}
+var LKT=['hung','bán cát','cát'];
+function relTT(x,y){return x===y?1:sinh(x)===y?2:sinh(y)===x?.5:(khac(x)===y||khac(y)===x)?-2.5:0}
 function doName(){
- err(1);var ho=cap(document.getElementById('n_ho').value),dem=cap(document.getElementById('n_dem').value),gt=document.getElementById('n_gt').value,ns=document.getElementById('n_ns').value,gio=gioOf('n_gio');
- if(!ho){return err(1,'Hãy nhập họ của bé.')}if(!ns){return err(1,'Hãy chọn ngày sinh hoặc ngày dự sinh.')}
+ err(1);var ho=cap(document.getElementById('n_ho').value),gt=document.getElementById('n_gt').value,ns=document.getElementById('n_ns').value,gio=gioOf('n_gio');
+ if(!ho)return err(1,'Hãy nhập họ của bố.');if(!ns)return err(1,'Hãy chọn ngày sinh hoặc ngày dự sinh.');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(ns)||parseDate(ns).y<1900||parseDate(ns).y>2100)return err(1,'Ngày chưa hợp lệ.');
- if(!charge('n|'+[ho,dem,gt,ns,gio].join('|')))return;
- var p=profile(ns,gio,gt),list=[];
- NAMES.forEach(function(nm){if(nm.g!==gt&&nm.g!=='U')return;if(fold(nm.n)===fold(ho))return;
-  var dems=dem?[dem]:DEM[gt],best=null;
-  dems.forEach(function(d){var full=ho+' '+d+' '+nm.n,ex=numName(full),sc=0,why=[];
-   if(nm.e===p.dung){sc+=25;why.push('đúng hành cần bổ ('+p.dung+')')}else if(nm.e===p.dung2){sc+=14;why.push('hỗ trợ hành '+p.dung2)}else if(sinh(nm.e)===p.dung){sc+=8;why.push('sinh cho hành '+p.dung)}
-   if(sinh(nm.e)===p.menh){sc+=22;why.push('hành '+nm.e+' sinh mệnh '+p.menh)}else if(nm.e===p.menh){sc+=14;why.push('cùng hành với mệnh')}else if(khac(nm.e)===p.menh){sc-=22;why.push('hành '+nm.e+' khắc mệnh '+p.menh)}else if(sinh(p.menh)===nm.e){sc+=3}
-   var g1=NHOM[ex],g2=NHOM[p.lp];if(ex===p.lp){sc+=14;why.push('số tên '+ex+' trùng số chủ đạo')}else if(g1===g2){sc+=9;why.push('số tên '+ex+' cùng nhóm số chủ đạo '+p.lp)}else sc+=2;
-   if([1,3,5,6,7,8,9,11,22,33].indexOf(ex)>=0)sc+=4;
-   var s=Math.max(52,Math.min(98,Math.round(58+sc*0.62)));
-   if(!best||s>best.s)best={s:s,full:full,ex:ex,why:why,d:d}});
+ if(!charge('n|'+[ho,gt,ns,gio].join('|')))return;
+ var p=profile(ns,gio,gt),st=p.st,list=[],hoRec=null,w1=ho.split(' ')[0];
+ HO.forEach(function(x){if(x.n===w1)hoRec=x});
+ TEN.forEach(function(nm){if(nm.g!==gt&&nm.g!=='U')return;if(fold(nm.n)===fold(ho))return;
+  var best=null;
+  DEMT.forEach(function(d){if(d.g!==gt&&d.g!=='U')return;if(d.n===nm.n)return;
+   var full=ho+' '+d.n+' '+nm.n,ex=numName(full),sc=0,why=[],bad=[];
+   if(nm.e===st.dung){sc+=24;why.push('tên hành '+nm.e+' đúng dụng thần')}else if(nm.e===st.dung2){sc+=14;why.push('tên hành '+nm.e+' là hỷ thần')}else if(sinh(nm.e)===st.dung){sc+=8;why.push('hành '+nm.e+' sinh dụng thần '+st.dung)}
+   if(st.ky.indexOf(nm.e)>=0){sc-=12;bad.push('hành '+nm.e+' thuộc kỵ thần')}
+   if(d.e===st.dung){sc+=10;why.push('đệm hành '+d.e+' hỗ trợ')}else if(d.e===st.dung2){sc+=5}else if(st.ky.indexOf(d.e)>=0){sc-=5}
+   if(sinh(nm.e)===p.menh){sc+=8;why.push('sinh mệnh '+p.menh)}else if(nm.e===p.menh){sc+=4}else if(khac(nm.e)===p.menh){sc-=10;bad.push('khắc mệnh '+p.menh)}
+   var gr=null;
+   if(hoRec){var a=hoRec.k,b=d.k,c=nm.k;gr={thien:a+1,nhan:a+b,dia:b+c,ngoai:c+1,tong:a+b+c};
+    var W={nhan:[-22,5,14],dia:[-12,3,8],tong:[-14,3,9],ngoai:[-5,2,4],thien:[-1,1,2]},L={nhan:'nhân cách',dia:'địa cách',tong:'tổng cách',ngoai:'ngoại cách',thien:'thiên cách'},good=0;
+    Object.keys(W).forEach(function(k){var v=lk(gr[k]);sc+=W[k][v];gr[k+'L']=v});
+    ['nhan','dia','tong'].forEach(function(k){if(gr[k+'L']===2)good++});
+    if(good===3)why.push('nhân, địa, tổng cách đều cát');else if(good===2)why.push('hai trong ba cách chính là cát');
+    var te=elOfNum(gr.thien),ne=elOfNum(gr.nhan),de=elOfNum(gr.dia);gr.tt=[te,ne,de];var tt=relTT(te,ne)+relTT(ne,de);sc+=tt*3;
+    if(tt>=3)why.push('tam tài '+te+'-'+ne+'-'+de+' thuận sinh');else if(tt<=-2)bad.push('tam tài '+te+'-'+ne+'-'+de+' xung khắc')}
+   var g1=NHOM[ex],g2=NHOM[p.lp];if(ex===p.lp){sc+=12;why.push('số tên '+ex+' trùng số chủ đạo')}else if(g1===g2){sc+=8;why.push('số tên '+ex+' cùng nhóm số chủ đạo '+p.lp)}else sc+=1;
+   var t=toneOf(ho)+toneOf(d.n)+toneOf(nm.n);if(t==='BBB'||t==='TTT'){sc-=6;bad.push('âm điệu đều một thanh')}else{sc+=5}
+   var s=Math.max(45,Math.min(98,Math.round(46+sc*0.55)));
+   if(!best||s>best.s)best={s:s,full:full,ex:ex,why:why,bad:bad,d:d,gr:gr}});
   best.nm=nm;list.push(best)});
  list.sort(function(a,b){return b.s-a.s||(a.nm.n<b.nm.n?-1:1)});
  var N=isPro()?10:3,top=list.slice(0,N);
- var h='<h2>Hồ sơ của bé</h2><p>'+pillars(p)+'</p><div class="chips">'+chip('Tuổi',p.tuoi+' ('+p.con+')')+chip('Mệnh',p.np+' · '+elSpan(p.menh))+chip('Số chủ đạo',p.lp)+chip('Cung hoàng đạo',p.zod)+chip('Hành cần bổ',elSpan(p.dung))+'</div>';
- h+='<p>Bát tự giản lược cho thấy nhật chủ '+elSpan(p.dm)+' đang <b>'+(p.strong?'vượng':'nhược')+'</b>, nên tên mang hành '+elSpan(p.dung)+(p.dung2?' (phụ '+elSpan(p.dung2)+')':'')+' sẽ cân bằng hơn. Đây là cách xem phổ thông, chưa tính hết tàng can và tiết khí.</p>';
- h+='<h2>Gợi ý tên'+(isPro()?'':' (3 tên đầu)')+'</h2>';
- top.forEach(function(t,i){h+='<div class="namecard"><div class="score">'+t.s+'</div><div><div class="t">'+(i+1)+'. '+esc(t.full)+' <small>('+elSpan(t.nm.e)+')</small></div><div class="d">'+esc(t.nm.n)+': '+t.nm.m+'. Số tên '+t.ex+'. '+t.why.join('; ')+'.</div></div></div>'});
- if(!isPro()){h+='<div class="cta">Còn '+(list.length-3)+' tên khác trong danh sách. Mở khóa để xem top 10, giải nghĩa đầy đủ và tải thẻ không dấu mờ.</div>'}
- h+='<p style="color:var(--mute);font:13px system-ui">Điểm là chỉ số vui theo bảng tra, không phải kết luận. Nên chọn tên dễ gọi, ý nghĩa đẹp và cả nhà cùng thích.</p>';
- var c=cardBlock('cv1',{kicker:'GỢI Ý TÊN CHO BÉ',title:'Bé '+ho+' · '+(gt==='M'?'trai':'gái'),sub:p.tuoi+' · '+p.np+' · cần bổ hành '+p.dung,rows:top.slice(0,3).map(function(t,i){return[(i+1)+'. Điểm '+t.s,t.full+' ('+t.nm.m+')']}).concat([['Số chủ đạo',p.lp+' · '+p.zod]])});
+ var pc=Math.round(st.ratio*100);
+ var h='<h2>Hồ sơ của bé</h2><p>'+pillars(p)+'</p><div class="chips">'+chip('Tuổi',p.tuoi+' ('+p.con+')')+chip('Mệnh',p.np+' · '+elSpan(p.menh))+chip('Số chủ đạo',p.lp)+chip('Cung hoàng đạo',p.zod)+chip('Dụng thần',elSpan(st.dung)+(st.dung2?' · '+elSpan(st.dung2):''))+'</div>';
+ h+='<p>Nhật chủ <b>'+CAN[p.dc]+' '+elSpan(st.dm)+'</b>, sinh tháng '+CHI[p.P[1][2]]+' (nguyệt lệnh hành '+elSpan(st.lenh)+', '+(st.dacLenh?'<b>đắc lệnh</b>':'không đắc lệnh')+'). Sau khi tính tàng can và nguyệt lệnh, lực hỗ trợ nhật chủ khoảng <b>'+pc+'%</b>, nên thân <b>'+(st.strong?'vượng':'nhược')+'</b>. '+(st.strong?'Cần hành tiết, chế hoặc hao bớt sức nhật chủ':'Cần hành sinh và trợ giúp nhật chủ')+': dụng thần <b>'+st.dung+'</b>'+(st.dung2?', hỷ thần <b>'+st.dung2+'</b>':'')+(st.dieu?'. Sinh mùa '+(st.dieu==='Hỏa'?'lạnh':'nóng')+' nên có thêm điều hậu '+st.dieu:'')+'. Kỵ thần: '+st.ky.join(', ')+'.</p>';
+ if(!hoRec)h+='<p style="color:#e0b070;font:13.5px system-ui">Họ "'+esc(ho)+'" chưa có trong bảng Hán tự nên phần số nét (ngũ cách) tạm bỏ qua, điểm chỉ tính theo bát tự, thần số học và âm điệu.</p>';
+ h+='<h2>Gợi ý tên đầy đủ'+(isPro()?'':' (3 tên đầu)')+'</h2>';
+ top.forEach(function(t,i){var g=t.gr,hanTxt=hoRec?hoRec.h+' '+t.d.h+' '+t.nm.h:t.d.h+' '+t.nm.h;
+  h+='<div class="namecard"><div class="score">'+t.s+'</div><div><div class="t">'+(i+1)+'. '+esc(t.full)+' <small>('+elSpan(t.nm.e)+')</small> <span style="color:var(--gold)">'+hanTxt+'</span></div><div class="d">Đệm <b>'+t.d.n+'</b>: '+t.d.m+'. Tên <b>'+t.nm.n+'</b>: '+t.nm.m+'.<br>'+
+  (g?'Ngũ cách: Thiên '+g.thien+' ('+LKT[g.thienL]+') · Nhân '+g.nhan+' ('+LKT[g.nhanL]+') · Địa '+g.dia+' ('+LKT[g.diaL]+') · Ngoại '+g.ngoai+' ('+LKT[g.ngoaiL]+') · Tổng '+g.tong+' ('+LKT[g.tongL]+'). Tam tài '+g.tt.join('-')+'.<br>':'')+
+  'Số tên '+t.ex+'. '+(t.why.length?'Điểm cộng: '+t.why.join('; ')+'. ':'')+(t.bad.length?'Lưu ý: '+t.bad.join('; ')+'.':'')+'</div></div></div>'});
+ if(!isPro()){h+='<div class="cta">Còn '+(list.length-3)+' tên khác. Mở khóa để xem top 10 và tải thẻ không dấu mờ.</div>'}
+ h+='<p style="color:var(--mute);font:13px system-ui">Phương pháp: bát tự (nguyệt lệnh, tàng can, dụng thần, điều hậu), tính danh học Thiên-Nhân-Địa-Ngoại-Tổng cách theo số nét Khang Hy và bảng 81 linh số, tam tài, thần số học và âm điệu bằng trắc. Các trường phái đánh giá khác nhau đôi chút, điểm chỉ để tham khảo. Nên chọn tên dễ gọi, ý nghĩa đẹp và cả nhà cùng thích.</p>';
+ var c=cardBlock('cv1',{kicker:'GỢI Ý TÊN CHO BÉ',title:'Bé họ '+ho+' · '+(gt==='M'?'trai':'gái'),sub:p.tuoi+' · '+p.np+' · dụng thần '+st.dung,rows:top.slice(0,3).map(function(t,i){return[(i+1)+'. Điểm '+t.s,t.full+(hoRec?' · '+hoRec.h+t.d.h+t.nm.h:'')]}).concat([['Bát tự',st.dm+' '+(st.strong?'vượng':'nhược')+', cần '+st.dung]])});
  show(1,h,c)
 }
 
@@ -292,8 +323,8 @@ function doDest(){
  if(!ten)return err(2,'Hãy nhập họ và tên.');if(!ns||parseDate(ns).y<1900||parseDate(ns).y>2100)return err(2,'Hãy chọn ngày sinh hợp lệ.');
  if(!charge('d|'+[ten,gt,ns,gio].join('|')))return;
  var p=profile(ns,gio,gt),ex=numName(ten),su=numName(ten,'v'),pe=numName(ten,'c');
- var h='<h2>Bát tự giản lược</h2><p>'+pillars(p)+(gio===null?' (chưa có giờ sinh nên chỉ tính 3 cột)':'')+'</p><div class="chips">'+cntChips(p)+'</div>';
- h+='<p>Nhật chủ: '+NHATCHU[p.dc]+'.</p><p>Hành '+(p.strong?'vượng':'nhược')+' của nhật chủ; hành nên bổ sung: '+elSpan(p.dung)+'. Màu và vật phẩm hợp hành này sẽ giúp bạn cân bằng hơn trong năm.</p>';
+ var h='<h2>Bát tự (tứ trụ)</h2><p>'+pillars(p)+(gio===null?' (chưa có giờ sinh nên chỉ tính 3 cột)':'')+'</p><div class="chips">'+cntChips(p)+'</div>';
+ var st=p.st;h+='<p style="color:var(--mute);font:13px system-ui">Con số dưới mỗi hành là lực của hành đó, đã tính tàng can trong địa chi và nguyệt lệnh (tháng sinh).</p><p>Nhật chủ: '+NHATCHU[p.dc]+'.</p><p>Sinh tháng '+CHI[p.P[1][2]]+' (hành '+elSpan(st.lenh)+'), nhật chủ '+(st.dacLenh?'<b>đắc lệnh</b>':'không đắc lệnh')+'; lực hỗ trợ khoảng '+Math.round(st.ratio*100)+'%, thân <b>'+(st.strong?'vượng':'nhược')+'</b>. Dụng thần: '+elSpan(st.dung)+(st.dung2?', hỷ thần: '+elSpan(st.dung2):'')+(st.dieu?' (có tính điều hậu '+st.dieu+')':'')+'. Kỵ thần: '+st.ky.map(elSpan).join(', ')+'. Màu và vật phẩm hợp dụng thần sẽ giúp bạn cân bằng hơn.</p>';
  h+='<h2>Mệnh và tuổi</h2><p>Bạn tuổi <b>'+p.tuoi+'</b>, mệnh <b>'+p.np+'</b> ('+elSpan(p.menh)+'). Người tuổi '+p.con+' thường '+CONGIAP[p.con]+'.</p>';
  h+='<h2>Cung phi và hướng nhà</h2><p>Cung phi: <b>'+p.cpName+'</b> ('+p.huong+'). '+(DONG.indexOf(p.cp)>=0?'Hướng thuận: Đông, Đông Nam, Nam, Bắc.':'Hướng thuận: Tây, Tây Bắc, Tây Nam, Đông Bắc.')+'</p>';
  h+='<h2>Thần số học</h2><div class="chips">'+chip('Số chủ đạo',p.lp)+chip('Số biểu đạt (tên)',ex)+chip('Số linh hồn',su)+chip('Số nhân cách',pe)+'</div><p>'+SO[p.lp]+'</p><p>Tên của bạn mang số '+ex+': '+SO[ex]+'</p>';
